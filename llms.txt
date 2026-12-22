@@ -1,4 +1,4 @@
-# Forecast Trials
+# Forecast Backtest
 
 > Decide whether the candidate ranking earns a replacement review under a fixed budget.
 

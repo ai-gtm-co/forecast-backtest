@@ -1,6 +1,6 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Forecast Trials · Two rankings capture two outcomes each. The unresolved cases can still change the comparison. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Forecast Backtest · Two rankings capture two outcomes each. The unresolved cases can still change the comparison. Fictional example.">
 </picture></h1>
 
 [**Start here**](#run-the-staffing-decision) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Historical inputs](forecast/HISTORY.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)

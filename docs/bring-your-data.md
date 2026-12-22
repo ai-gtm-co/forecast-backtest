@@ -4,22 +4,11 @@
 
 **Forecast owner** · Decide whether the candidate ranking earns a replacement review under a fixed budget.
 
-## Reproduce the supplied decision
-
-Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
-
-~~~sh
-python -I -B -S handoff.py --describe
-python -I -B -S handoff.py --example
-~~~
-
-**HOLD** · Both rankings capture two wins. The candidate’s bounded difference is −1 to 0.
-
-The candidate leads by two in the early window and trails by two later. Fixed slots constrain the comparison. A captured win is an observed outcome among selected records, with no causal interpretation.
-
-[Inspect the fictional decision](example-decision.json). Keep the baseline. Check unresolved outcomes and later weeks before replacing the ranking.
+[Map the files](#input-map) · [Read the decision](#what-to-take-to-the-meeting) · [Run the supplied case](#reproduce-the-supplied-decision)
 
 ## Set up a separate folder
+
+Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.
 
 Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.
 
@@ -44,6 +33,8 @@ Freeze the design before scoring. This wrapper applies a conservative replacemen
 [See the changed decision](changed-decision.json) · Expected state `UNVERIFIED`.
 
 ## What to take to the meeting
+
+**Forecast owner** — Read `additional_wins_range` beside `early_difference` and `late_difference`. A tie overall can hide a reversal. Check which deals would have displaced an incumbent selection.
 
 Inspect the lower bound and later weeks. Record whether another period is needed before replacement.
 
@@ -75,6 +66,19 @@ The result contains a state, an owner, the scope of the check and the next actio
 Restore the frozen design, complete eligible roster and dated outcomes. Avoid selecting cutoffs after scoring.
 
 A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.
+
+## Reproduce the supplied decision
+
+~~~sh
+python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example
+~~~
+
+**HOLD** · Both rankings capture two wins. The candidate’s bounded difference is −1 to 0.
+
+The candidate leads by two in the early window and trails by two later. Fixed slots constrain the comparison. A captured win is an observed outcome among selected records, with no causal interpretation.
+
+[Inspect the fictional decision](example-decision.json). Keep the baseline. Check unresolved outcomes and later weeks before replacing the ranking.
 
 ## Local operating limits
 

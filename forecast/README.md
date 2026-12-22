@@ -1,5 +1,16 @@
 # Can an extra signal keep earning its place?
 
+**Which claim do you want to test?** A probability forecast and a prioritized work queue serve different decisions.
+
+| Decision | Keep fixed | Measure |
+| --- | --- | --- |
+| Which opportunities earn a review slot? | The historical population, cutoff and manager capacity | [Wins captured at capacity](HISTORY.md) and sensitivity to ties |
+| Did the score predict the probability of a win? | Forecast horizon, feature availability and outcome deadline | [Probability protocol](PROTOCOL.md) and the later-cohort results below |
+
+For your own exports, start with the [history file and review design](../docs/bring-your-data.md). Keep the forecast made on the decision date. Recomputing an old score from the latest CRM fields can leak the answer.
+
+## Probability stress test
+
 **Keep the stage forecast.** An evidence flag helped on the selection cohort. It added 70 deals to the likely-wins count on a later test and increased mean squared probability error by 7.08%. This is a synthetic stress test. The [generator](cohorts.py) deliberately reverses the meaning of the flag halfway through the evaluation.
 
 ## Reproduce from the repository root
@@ -15,7 +26,7 @@ Use Python 3.12. The commands require only the standard library. The first refit
 
 ## What changed?
 
-The [protocol](PROTOCOL.md), generator, training inputs, selection data and fitted policy were committed at `6007b9302725cc6ac8e56a37a40c1ed0d35b565b` before generating the later outcomes. Selection Brier scores were 0.215193 for stage alone, 0.191918 for an equal mixture and 0.182421 for the full conditional forecast. The lowest error fixed the weight at one.
+Compare the [protocol](PROTOCOL.md), [generator](cohorts.py), [frozen inputs](fixed) and [fitted policy](fixed/rule.json) with the [evaluation](evaluate.py). The release contains all stages together. Use a separately dated policy freeze when evaluating your own history. Selection Brier scores were 0.215193 for stage alone, 0.191918 for an equal mixture and 0.182421 for the full conditional forecast. The lowest error fixed the weight at one.
 
 | Later period | Deals | Stage Brier | Selected Brier | Selected minus stage, paired 95% interval | Decision |
 |---|---:|---:|---:|---|---|

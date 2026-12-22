@@ -1,30 +1,28 @@
 <h1><picture>
   <source media="(max-width: 600px)" srcset="docs/cover-small.svg">
-  <img src="docs/cover.svg" width="1200" alt="Forecast Backtest · Two rankings capture two outcomes each. The unresolved cases can still change the comparison. Fictional example.">
+  <img src="docs/cover.svg" width="1200" alt="Forecast Backtest · Compare two sales rankings at the same review capacity.">
 </picture></h1>
 
-[**Start here**](#run-the-staffing-decision) &nbsp; · &nbsp; [Compare two decisions](docs/decision-note.md) &nbsp; · &nbsp; [Use your data](docs/bring-your-data.md) &nbsp; · &nbsp; [Operator guide](docs/operator-guide.md) &nbsp; · &nbsp; [Historical inputs](forecast/HISTORY.md) &nbsp; · &nbsp; [Offline walkthrough](Review.html)
+**Test a new deal ranking against the queue your managers could actually review.** Freeze the candidates and scores at each decision date. Give the current policy and challenger the same number of slots.
 
-**One weekly review slot. Two competing rankings.** The challenger finds two more eventual winners in the first half. It gives both back in the second. See how the staffing limit and tie order change the decision.
+[**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [History format](forecast/HISTORY.md) &nbsp; · &nbsp; [Ranking logic](forecast/capacity.py)
 
-## Run the staffing decision
-
-Extract the whole ZIP or clone the repository. From its root, run the example with Python 3.12. No packages, keys or account needed.
-
-~~~sh
-python -I -B -S try_case.py
-~~~
-
-The [exercise](try_case.py) checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add `--json` for the underlying figures.
+| A fair comparison at fixed capacity | What to expect |
+| --- | --- |
+| **Bring** | One deal per historical cut, both scores, the feature cutoff, outcome availability, tie order and a review design. |
+| **Read** | Selected wins, changes in the review queue and the range of possible differences when tied scores change the order. |
+| **Forecast owner** | Review the weakest period and the effect of tie order before replacing the baseline. A better historical selection cannot demonstrate causal lift. |
 
 ## When the lead reverses
+
+One fictional slot per week. The challenger selects two more winners early, then gives both back in the later window.
 
 <picture>
   <source media="(max-width: 640px)" srcset="docs/decision-small.svg">
   <img src="docs/decision.svg" width="940" alt="Running difference in wins selected by the challenger relative to stage. Plus one, plus two, plus one, then zero. Fictional example.">
 </picture>
 
-*Fictional data.* [Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
+[Open Review.html locally to compare three decisions](Review.html) · [Inspect the numbers](docs/result.json)
 
 ```sh
 python -B -m forecast.capacity --input forecast/examples/history.csv --design forecast/examples/design.json --memo
@@ -37,6 +35,43 @@ python -B -m forecast.capacity --input forecast/examples/history.csv --design fo
 | All wins selected | 2 | 2 | 0 |
 
 **Keep the baseline.** A different order among tied scores could put the challenger one win behind. The range describes selection ambiguity. Reviewing a deal does not prove a rep caused the win.
+
+## Use your own data
+
+Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.
+
+~~~sh
+python -I -B -S handoff.py --init ../forecast-trials-input
+python -I -B -S handoff.py --folder ../forecast-trials-input
+~~~
+
+Keep the original export read-only. Follow the [input map](docs/bring-your-data.md#input-map) to replace the sample files together for one authorized review. Run only the `--folder` command again. Keep the inputs and results outside Git.
+
+**Read the result.** Read `additional_wins_range` beside `early_difference` and `late_difference`. A tie overall can hide a reversal. Check which deals would have displaced an incumbent selection.
+
+[Operator guide](docs/operator-guide.md) · [Decision schema](docs/decision.schema.json) · [Save the decision privately](docs/bring-your-data.md#save-the-decision-privately)
+
+## Review a folder
+
+The folder command uses fictional inputs for this run. Both rankings capture two wins. The candidate’s bounded difference is −1 to 0.
+
+~~~sh
+python -I -B -S handoff.py --example
+~~~
+
+Expect `HOLD` and exit 3. Keep the baseline. Check unresolved outcomes and later weeks before replacing the ranking.
+
+[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
+
+## Run the staffing decision
+
+From the project root, use Python 3.12 to run the fictional case locally.
+
+~~~sh
+python -I -B -S try_case.py
+~~~
+
+The [exercise](try_case.py) checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add `--json` for the underlying figures.
 
 ## Challenge the conclusion
 
@@ -55,23 +90,13 @@ The separate [448-prediction study](forecast/README.md) gives the challenger a n
 
 [Evaluation protocol](forecast/PROTOCOL.md) · [Inspect the individual scores](forecast/observed/predictions.csv) · [Review the ranking code](forecast/historical.py)
 
-## Review a folder
-
-Both rankings capture two wins. The candidate’s bounded difference is −1 to 0. This is the fictional input for the folder command.
-
-~~~sh
-python -I -B -S handoff.py --example
-~~~
-
-Expect `HOLD` and exit 3. Keep the baseline. Check unresolved outcomes and later weeks before replacing the ranking.
-
-[Set up your own folder](docs/bring-your-data.md) · [Expected summary](docs/example-decision.json) · [Change one condition](docs/changed-decision.json) · [Command reference](workflow.json)
-
 ## In the next review
 
 Compare additional wins per fixed review slot on a later cohort. Report the range under alternate tie orders and the share still awaiting an outcome. Do not attribute causal lift to a replay.
 
 [Compare both results and prepare the owner’s decision note](docs/decision-note.md)
+
+If a historical score contains later information, reconstruct the cutoff first. [Hindsight Check](https://github.com/ai-gtm-co/revenue-skills/tree/main/skills/gtm-hindsight-check) is a separate check on the information available then.
 
 ## Scope and feedback
 

@@ -1,0 +1,37 @@
+{
+  "schema": "capacity-design/1",
+  "scope": "territory",
+  "baseline": "stages",
+  "challenger": "activity",
+  "frozen_on": "2026-08-31",
+  "late_start": "2026-09-18",
+  "as_of": "2026-10-30",
+  "horizon_days": 14,
+  "slots": 1,
+  "tie_break": "logged-order",
+  "source": "weekly-forecast",
+  "steward": "revenue-control",
+  "roster": {
+    "2026-09-04": [
+      "deal-0a",
+      "deal-0b",
+      "deal-0c"
+    ],
+    "2026-09-11": [
+      "deal-1a",
+      "deal-1b",
+      "deal-1c"
+    ],
+    "2026-09-18": [
+      "deal-2a",
+      "deal-2b",
+      "deal-2c"
+    ],
+    "2026-09-25": [
+      "deal-3a",
+      "deal-3b",
+      "deal-3c"
+    ]
+  },
+  "synthetic": true
+}

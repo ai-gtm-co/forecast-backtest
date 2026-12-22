@@ -1,0 +1,42 @@
+{
+  "authority": "none",
+  "checks": [
+    "Frozen budget and weekly roster",
+    "Bounded incremental wins",
+    "Early and late cohort floors"
+  ],
+  "commands": [
+    "python -I -B -S handoff.py --describe",
+    "python -I -B -S handoff.py --example",
+    "python -I -B -S handoff.py --init ../forecast-trials-input",
+    "python -I -B -S handoff.py --folder ../forecast-trials-input"
+  ],
+  "exits": {
+    "0": "REVIEW or successful setup",
+    "2": "INVALID",
+    "3": "HOLD",
+    "4": "UNVERIFIED"
+  },
+  "external_actions": 0,
+  "inputs": {
+    "design.json": "forecast/examples/design.json",
+    "history.csv": "forecast/examples/history.csv"
+  },
+  "not_checked": [
+    "Future lift",
+    "Effect of taking an action",
+    "Authorization to replace a model"
+  ],
+  "output": "docs/decision.schema.json",
+  "parameters": {},
+  "purpose": "Decide whether the candidate ranking earns a replacement review under a fixed budget.",
+  "recovery": "Restore the frozen design, complete eligible roster and dated outcomes. Avoid selecting cutoffs after scoring.",
+  "reviewer": "Forecast owner",
+  "runtime": "Python 3.12",
+  "save": "Append --save PATH to --example or --folder. Requires a new private .json file outside this project.",
+  "schema": "revenue-workflow/1",
+  "scope": "local-only",
+  "telemetry": false,
+  "version": "0.3.0",
+  "workflow": "forecast-trials"
+}

@@ -1,0 +1,89 @@
+{
+  "command": "python -I -B -S try_case.py --json",
+  "observed": {
+    "cohorts": {
+      "all": {
+        "additional": 0,
+        "baseline_captured": 2,
+        "candidate_captured": 2,
+        "changed": 4,
+        "lower": -1,
+        "periods": 4,
+        "population": 12,
+        "robust_gain": false,
+        "upper": 0
+      },
+      "early": {
+        "additional": 2,
+        "baseline_captured": 0,
+        "candidate_captured": 2,
+        "changed": 2,
+        "lower": 1,
+        "periods": 2,
+        "population": 6,
+        "robust_gain": true,
+        "upper": 2
+      },
+      "late": {
+        "additional": -2,
+        "baseline_captured": 2,
+        "candidate_captured": 0,
+        "changed": 2,
+        "lower": -2,
+        "periods": 2,
+        "population": 6,
+        "robust_gain": false,
+        "upper": -2
+      }
+    },
+    "decision": "KEEP_BASELINE",
+    "effectCount": 0,
+    "missing": "REPAIR_INPUTS",
+    "secondStudy": {
+      "all": {
+        "additional": 1,
+        "changed": 43,
+        "lower": -29,
+        "periods": 16,
+        "robust_gain": false,
+        "upper": 27
+      },
+      "early": {
+        "additional": 9,
+        "changed": 23,
+        "lower": -7,
+        "periods": 8,
+        "robust_gain": false,
+        "upper": 27
+      },
+      "late": {
+        "additional": -8,
+        "changed": 20,
+        "lower": -22,
+        "periods": 8,
+        "robust_gain": false,
+        "upper": 0
+      }
+    },
+    "unit": "observed wins among selected deals",
+    "weekly": [
+      [
+        "2026-09-04",
+        1
+      ],
+      [
+        "2026-09-11",
+        1
+      ],
+      [
+        "2026-09-18",
+        -1
+      ],
+      [
+        "2026-09-25",
+        -1
+      ]
+    ]
+  },
+  "sample": true
+}

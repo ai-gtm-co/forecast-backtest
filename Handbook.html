@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self' file:; font-src data:; script-src 'unsafe-inline'; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
+<title>Forecast Trials · Handbook</title>
+<style>
+:root{color-scheme:light dark;--paper:white;--ink:#16303a;--sub:#48616b;--soft:#f1f6f7;--rule:#d4e1e3;--link:#075b76;--accent:#006750;--focus:#ae431e}
+@media(prefers-color-scheme:dark){:root{--paper:#101820;--ink:#ebf3f5;--sub:#b5c7cd;--soft:#1b2933;--rule:#344b58;--link:#89d7ff;--accent:#9de5c8;--focus:#ffab87}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.61 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--rule)}.head,.layout{max-width:1260px;margin:auto;padding-inline:clamp(16px,4vw,50px)}
+.head{min-height:68px;display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:13px;flex-wrap:wrap}
+.head a{font-weight:650;font-size:18px;text-decoration:none}.head a:first-child{color:var(--ink)}.head a:last-child{font-size:15px}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;padding-top:30px}
+aside{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin;padding:0 10px 8px 4px}
+nav{display:grid;gap:3px;margin:15px 0}
+nav a{font-size:15px;line-height:1.3;color:var(--sub);text-decoration:none;padding:9px 10px;border-radius:4px}
+nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--accent)}nav a[aria-current]{font-weight:700;box-shadow:inset 3px 0 var(--accent)}
+input{font:inherit;font-size:16px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:5px;min-width:0;width:100%;padding:10px 12px}
+label{font-weight:600;font-size:15px;display:block;margin:3px 0 8px}.nothing{color:var(--sub);font-size:15px}
+main{min-width:0;max-width:866px}article{padding-bottom:45px;overflow-wrap:anywhere;outline:none}article:focus-visible{outline:0}
+a{color:var(--link);text-underline-offset:3px}p{margin:1em 0}picture{display:block}picture img{display:block;width:100%;height:auto;border-radius:5px}
+h1:has(picture){margin:0}h1:has(picture)+p a{font-size:15px;display:inline-block;margin:2px 0}
+h1,h2,h3,h4{letter-spacing:-.023em;text-wrap:balance;line-height:1.2;margin:1.6em 0 .55em}
+h1{margin-top:0;font-size:clamp(29px,4vw,42px)}h2{border-bottom:1px solid var(--rule);padding-bottom:11px;font-size:clamp(22px,2.25vw,29px)}h3{font-size:21px}
+pre,code{font-family:Consolas,monospace;font-size:.9em}code{background:var(--soft);word-break:normal;white-space:normal;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;word-break:break-word;background:#102a37;color:#e6f7f2;padding:18px 21px;line-height:1.47;border-radius:6px}
+pre code{white-space:pre-wrap;background:none;padding:0;font-size:1em}blockquote{margin:24px 0;padding:9px 17px;color:var(--sub);border-left:3px solid var(--accent)}
+.table{max-width:100%;overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:16px;width:100%;text-align:left;line-height:1.46}
+th,td{border:1px solid var(--rule);vertical-align:top;padding:10px 12px;min-width:108px}th{background:var(--soft)}td:first-child{font-weight:550}
+li{margin:8px 0}ul,ol{padding-left:1.35em}
+.raw{border-top:1px solid var(--rule);padding:16px 0;color:var(--sub);font-size:15px}
+button{border:1px solid var(--rule);color:var(--link);background:var(--paper);border-radius:5px;font:inherit;min-height:44px;padding:5px 12px;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden],.mobile{display:none!important}
+@media(max-width:920px){.layout{grid-template-columns:1fr;padding-top:16px;gap:12px;margin:auto;max-width:820px}.mobile{display:block!important}aside{position:static;max-height:none;padding:0;overflow:visible}.enhanced aside:not(.open) .contents{display:none}body{font-size:16px}pre{padding:14px}nav a{min-height:42px}.head a:first-child{font-size:17px}.head{gap:6px 14px}.head a:last-child{font-size:14px}}
+@media print{aside,header,.raw{display:none}.layout{display:block}article{break-after:page}pre{color:black;background:white}}
+</style><link rel="stylesheet" href="docs/design/fonts.css"><link rel="stylesheet" href="docs/design/theme.css"></head>
+<body class="manual"><header><div class="head"><a href="#doc-readme">Forecast Trials</a><a href="Review.html">Explore the case</a></div></header>
+<div class="layout"><aside><button class="mobile" aria-expanded="false" aria-controls="contents">Find a guide</button><div id="contents" class="contents">
+<label for="find">Search this handbook</label><input id="find" type="search" autocomplete="off" placeholder="Topic or field name">
+<nav aria-label="Handbook"><a href="#doc-readme">Overview</a>
+<a href="#doc-docs--operator-guide">Operator guide</a>
+<a href="#doc-docs--bring-your-data">Bring your own data</a>
+<a href="#doc-docs--decision-note">Should the challenger take next week’s only review slot?</a>
+<a href="#doc-docs--design--readme">Type and illustrations</a>
+<a href="#doc-forecast--history">Would the ranking change a staffed review?</a>
+<a href="#doc-forecast--protocol">Forecast protocol · before evaluation</a>
+<a href="#doc-forecast--readme">Can an extra signal keep earning its place?</a>
+<a href="#doc-contributing">Report a discrepancy</a>
+<a href="#doc-security">Safe use</a></nav><p role="status" class="nothing" hidden>No matching guides. Try another term.</p></div></aside>
+<main><article id="doc-readme" tabindex="-1" aria-label="Overview"><h1><picture>  <source media="(max-width: 600px)" srcset="docs/cover-small.svg">  <img src="docs/cover.svg" width="1200" alt="Forecast Trials · Two rankings capture two outcomes each. The unresolved cases can still change the comparison. Fictional example."></picture></h1>
+<p><a href="#doc-readme___run-the-staffing-decision"><strong>Start here</strong></a>   ·   <a href="#doc-docs--decision-note">Compare two decisions</a>   ·   <a href="#doc-docs--bring-your-data">Use your data</a>   ·   <a href="#doc-docs--operator-guide">Operator guide</a>   ·   <a href="#doc-forecast--history">Historical inputs</a>   ·   <a href="Review.html">Offline walkthrough</a></p>
+<p><strong>One weekly review slot. Two competing rankings.</strong> The challenger finds two more eventual winners in the first half. It gives both back in the second. See how the staffing limit and tie order change the decision.</p>
+<h2 id="doc-readme___run-the-staffing-decision">Run the staffing decision</h2>
+<p>Extract the whole ZIP or clone the repository. From its root, run the example with Python 3.12. No packages, keys or account needed.</p>
+<pre><code>python -I -B -S try_case.py</code></pre>
+<p>The <a href="try_case.py">exercise</a> checks the expected decision, a failure and its repair. Exit 0 means the checks passed. Add <code>--json</code> for the underlying figures.</p>
+<h2 id="doc-readme___when-the-lead-reverses">When the lead reverses</h2>
+<picture>  <source media="(max-width: 640px)" srcset="docs/decision-small.svg">  <img src="docs/decision.svg" width="940" alt="Running difference in wins selected by the challenger relative to stage. Plus one, plus two, plus one, then zero. Fictional example."></picture>
+<p><em>Fictional data.</em> <a href="Review.html">Open Review.html locally to compare three decisions</a> · <a href="docs/result.json">Inspect the numbers</a></p>
+<pre><code>python -B -m forecast.capacity --input forecast/examples/history.csv --design forecast/examples/design.json --memo</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th>Four weekly cuts</th><th>Baseline</th><th>Challenger</th><th>Difference</th></tr></thead><tbody><tr><td>Early wins selected</td><td>0</td><td>2</td><td>+2</td></tr><tr><td>Later wins selected</td><td>2</td><td>0</td><td>−2</td></tr><tr><td>All wins selected</td><td>2</td><td>2</td><td>0</td></tr></tbody></table></div>
+<p><strong>Keep the baseline.</strong> A different order among tied scores could put the challenger one win behind. The range describes selection ambiguity. Reviewing a deal does not prove a rep caused the win.</p>
+<h2 id="doc-readme___challenge-the-conclusion">Challenge the conclusion</h2>
+<p>Remove one score row from a private copy of <a href="forecast/examples/history.csv">history.csv</a>. Keep the <a href="forecast/examples/design.json">independent roster</a> unchanged. The comparison withholds that week and asks for input repair. Restore the missing observation before choosing a ranking. Drop <code>--memo</code> for the added, displaced and excluded records.</p>
+<p><a href="#doc-forecast--history">Use a different book</a> with dated scores, a fixed staffing policy and outcomes known by the evaluation date. Without a real historical policy freeze, label the analysis exploratory.</p>
+<h2 id="doc-readme___look-beyond-one-sample">Look beyond one sample</h2>
+<pre><code>python -B -m forecast.capacity --slots 6 --memo
+python -I -B -S checks/forecast_sql.py</code></pre>
+<p>The separate <a href="#doc-forecast--readme">448-prediction study</a> gives the challenger a nine-win lead followed by an eight-win deficit. Ties can erase the remaining advantage. The SQLite check independently reproduces the probability evaluation. A forecast’s calibration and its usefulness for a staffed queue are different measurements.</p>
+<p><a href="#doc-forecast--protocol">Evaluation protocol</a> · <a href="forecast/observed/predictions.csv">Inspect the individual scores</a> · <a href="forecast/historical.py">Review the ranking code</a></p>
+<h2 id="doc-readme___review-a-folder">Review a folder</h2>
+<p>Both rankings capture two wins. The candidate’s bounded difference is −1 to 0. This is the fictional input for the folder command.</p>
+<pre><code>python -I -B -S handoff.py --example</code></pre>
+<p>Expect <code>HOLD</code> and exit 3. Keep the baseline. Check unresolved outcomes and later weeks before replacing the ranking.</p>
+<p><a href="#doc-docs--bring-your-data">Set up your own folder</a> · <a href="docs/example-decision.json">Expected summary</a> · <a href="docs/changed-decision.json">Change one condition</a> · <a href="workflow.json">Command reference</a></p>
+<h2 id="doc-readme___in-the-next-review">In the next review</h2>
+<p>Compare additional wins per fixed review slot on a later cohort. Report the range under alternate tie orders and the share still awaiting an outcome. Do not attribute causal lift to a replay.</p>
+<p><a href="#doc-docs--decision-note">Compare both results and prepare the owner’s decision note</a></p>
+<h2 id="doc-readme___scope-and-feedback">Scope and feedback</h2>
+<p>Version 0.3.0. All worked records are fictional. See the <a href="LICENSE">rights notice</a>. This edition adds no project-wide open-source license. Open <a href="Handbook.html">Handbook.html</a> locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. <a href="#doc-security">Safe use and reporting</a> · <a href="#doc-contributing">Reproduce a discrepancy</a></p>
+<p><a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--operator-guide" tabindex="-1" aria-label="Operator guide"><h1 id="doc-docs--operator-guide___decide-whether-a-forecast-deserves-a-review-slot">Decide whether a forecast deserves a review slot</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-forecast--history">CSV and policy contract</a> · <a href="#doc-forecast--protocol">Frozen evaluation</a> · <a href="#doc-forecast--readme">Study results</a></p>
+<p><strong>Decision owner</strong> — Sales leadership fixes the review budget. Analytics freezes both ranking policies. A steward verifies who was eligible on each date. Reviewers should agree on the rule for tied scores and the evaluation window before seeing outcomes.</p>
+<h2 id="doc-docs--operator-guide___read-one-week-before-reading-the-average">Read one week before reading the average</h2>
+<p>In the <a href="forecast/examples/history.csv">11 September rows</a>, the baseline ranks deal-1a first at 0.90. The candidate ties deal-1b and deal-1c at 0.95. Only one slot is available.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Rule</th><th>Selected</th><th>At the fixed deadline</th></tr></thead><tbody><tr><td>Baseline</td><td>deal-1a</td><td>Lost</td></tr><tr><td>Candidate with recorded tie order</td><td>deal-1b</td><td>Won</td></tr><tr><td>Same candidate with the other boundary choice</td><td>deal-1c</td><td>Lost</td></tr></tbody></table></div>
+<p>This single choice moves the candidate&#x27;s gain that week between zero and one. Across the complete four weeks the recorded result is a tie. The most adverse permitted order leaves the challenger one win behind. The result does not estimate the effect of reviewing a deal.</p>
+<h2 id="doc-docs--operator-guide___build-an-honest-retrospective">Build an honest retrospective</h2>
+<p>Copy <a href="forecast/examples/design.json">the design</a> and the input table outside the checkout. Retain one row per eligible deal and cut. Repeated deals in successive weeks represent separate review opportunities. Keep a separate count of unique deals.</p>
+<ol><li>Fix the baseline actually used, the challenger, available slots, segment policy, horizon and split date. A later design can support an exploratory analysis only.</li><li>Obtain a separate eligibility roster. Include deals that neither policy selected.</li><li>Recover the latest input date and score date from the original snapshots. Never reconstruct a prediction using a later stage or outcome.</li><li>Use the state at the fixed deadline. A still-open deal is a known non-win at the horizon. A missing result remains unknown. Exclude evidence that arrived after the evaluation date.</li><li>Preserve the original design, command, data digests and policy owner with the decision.</li></ol>
+<pre><code>python -B -m forecast.capacity --input forecast/examples/history.csv --design forecast/examples/design.json</code></pre>
+<p>Read <code>weeks</code> for added and displaced IDs, <code>excluded_weeks</code> for incomplete evidence, <code>cohorts</code> for the reversal and <code>by_segment</code> for uneven behavior. Review time costs and coverage separately.</p>
+<h2 id="doc-docs--operator-guide___try-to-break-the-recommendation">Try to break the recommendation</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Change in a disposable copy</th><th>Expected result</th><th>Remedy</th></tr></thead><tbody><tr><td>Delete one eligible score while preserving the roster.</td><td><code>HOLD</code> and <code>REPAIR_INPUTS</code>.</td><td>Recover the missing row and rerun both policies.</td></tr><tr><td>Use a feature dated after the score.</td><td><code>INVALID</code> with a leakage reason.</td><td>Use only information available at the original decision.</td></tr><tr><td>Supply <code>--slots 2</code> against the one-slot design.</td><td><code>FROZEN_BUDGET</code>.</td><td>Run a separately specified sensitivity study without altering the original.</td></tr></tbody></table></div>
+<h2 id="doc-docs--operator-guide___distinguish-capture-from-calibration">Distinguish capture from calibration</h2>
+<p>The <a href="#doc-forecast--readme">second exercise</a> uses 448 fictional predictions. A six-slot comparison asks who would have received review. The Brier score asks how accurate the probabilities were on average. Improved ranking at one staffing level can coexist with worse probability estimates. The synthetic generator deliberately changes the evidence relationship. No external forecast or revenue outcome is being estimated.</p>
+<blockquote>Keep the current policy. At one slot per week, both rankings select two eventual wins. The candidate loses its early lead in the later window and can finish one behind under another tie order. Revisit only after a separately frozen evaluation with complete outcomes.</blockquote><p class="raw"><a href="docs/operator-guide.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--bring-your-data" tabindex="-1" aria-label="Bring your own data"><h1 id="doc-docs--bring-your-data___bring-your-own-data">Bring your own data</h1>
+<p><a href="#doc-readme">Overview</a> · <a href="#doc-docs--operator-guide">Operator guide</a> · <a href="workflow.json">Workflow contract</a> · <a href="docs/decision.schema.json">Decision schema</a></p>
+<p><strong>Forecast owner</strong> · Decide whether the candidate ranking earns a replacement review under a fixed budget.</p>
+<h2 id="doc-docs--bring-your-data___reproduce-the-supplied-decision">Reproduce the supplied decision</h2>
+<p>Use Python 3.12 from the root of a complete copy. The commands use the standard library. No service or package installation is required.</p>
+<pre><code>python -I -B -S handoff.py --describe
+python -I -B -S handoff.py --example</code></pre>
+<p><strong>HOLD</strong> · Both rankings capture two wins. The candidate’s bounded difference is −1 to 0.</p>
+<p>The candidate leads by two in the early window and trails by two later. Fixed slots constrain the comparison. A captured win is an observed outcome among selected records, with no causal interpretation.</p>
+<p><a href="docs/example-decision.json">Inspect the fictional decision</a>. Keep the baseline. Check unresolved outcomes and later weeks before replacing the ranking.</p>
+<h2 id="doc-docs--bring-your-data___set-up-a-separate-folder">Set up a separate folder</h2>
+<p>Run both lines once unchanged to practice. The first creates a new sibling folder containing fictional inputs. The second reads that folder and returns the same decision in supplied mode. A copied example is still fictional.</p>
+<pre><code>python -I -B -S handoff.py --init ../forecast-trials-input
+python -I -B -S handoff.py --folder ../forecast-trials-input</code></pre>
+<p>Work in an approved private location. Keep originals read-only. Collect one complete, authorized cut and replace the examples together. Use opaque IDs wherever the contract permits. Keep credentials and unrelated records out.</p>
+<h2 id="doc-docs--bring-your-data___input-map">Input map</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>File relative to the new folder</th><th>Example in this project</th></tr></thead><tbody><tr><td><code>history.csv</code></td><td><a href="forecast/examples/history.csv">forecast/examples/history.csv</a></td></tr><tr><td><code>design.json</code></td><td><a href="forecast/examples/design.json">forecast/examples/design.json</a></td></tr></tbody></table></div>
+<p>Freeze the design before scoring. This wrapper applies a conservative replacement rule. The overall lower bound must be positive, and both periods must exist with nonnegative lower bounds. The underlying analysis can be complete while the replacement decision remains on hold.</p>
+<p><strong>Change one thing in a practice copy.</strong> Keep the frozen design and remove one eligible row from the practice history. The comparison can no longer establish full coverage.</p>
+<p><a href="docs/changed-decision.json">See the changed decision</a> · Expected state <code>UNVERIFIED</code>.</p>
+<h2 id="doc-docs--bring-your-data___what-to-take-to-the-meeting">What to take to the meeting</h2>
+<p>Inspect the lower bound and later weeks. Record whether another period is needed before replacement.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>What the command checks</th><th>What the owner still needs to establish</th></tr></thead><tbody><tr><td>Frozen budget and weekly roster</td><td>Future lift</td></tr><tr><td>Bounded incremental wins</td><td>Effect of taking an action</td></tr><tr><td>Early and late cohort floors</td><td>Authorization to replace a model</td></tr></tbody></table></div>
+<p>Read the two columns independently. They list the scope of the review and the questions outside it.</p>
+<h2 id="doc-docs--bring-your-data___save-the-decision-privately">Save the decision privately</h2>
+<p>Append <code>--save</code> and a new path outside the project to an example or folder run. For a separate receipt from the practice folder, run the line below.</p>
+<pre><code>python -I -B -S handoff.py --folder ../forecast-trials-input --save ../forecast-trials-decision.json</code></pre>
+<p>The result contains a state, an owner, the scope of the check and the next action. Completed checks also include facts and a fingerprint of the input bytes, controls, workflow and edition. A match supports repeatability. It cannot authenticate the person or system that supplied the files.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Exit</th><th>Meaning</th><th>Owner action</th></tr></thead><tbody><tr><td>0</td><td>REVIEW or successful setup</td><td>Read the evidence before approving any change.</td></tr><tr><td>3</td><td>HOLD</td><td>Keep the restriction in force. Follow the next action.</td></tr><tr><td>4</td><td>UNVERIFIED</td><td>Reacquire missing, changed or out-of-scope evidence.</td></tr><tr><td>2</td><td>INVALID or command error</td><td>Check the parameters, formats and output path. Ignore any incomplete output.</td></tr></tbody></table></div>
+<p>Restore the frozen design, complete eligible roster and dated outcomes. Avoid selecting cutoffs after scoring.</p>
+<p>A completed replay and a decision answer different questions. The replay can pass while the decision is HOLD. Missing evidence can also cause a parser to reject a file. Treat every nonzero status as a stop.</p>
+<h2 id="doc-docs--bring-your-data___local-operating-limits">Local operating limits</h2>
+<ul><li>Only the named files are read from the input folder. Extra files are ignored. Use regular local files, up to 8 MiB each and 32 MiB combined. Individual engines can impose tighter limits.</li><li>Review runs use a temporary local copy and reread the named inputs before returning facts. Use an approved temporary directory. An interrupted run can leave temporary files.</li><li>Keep amounts in the reported currency and unit. Never add overlapping exposure across reports. A missing value is unknown.</li><li>Keep the receipt private. It can expose commercial values even without raw rows. Recheck source freshness, permissions and earlier decisions before taking action. No command here sends, writes back to a provider or grants approval.</li></ul>
+<p><a href="#doc-security">Privacy and reporting</a> · <a href="#doc-docs--design--readme">Type and illustration notices</a></p><p class="raw"><a href="docs/bring-your-data.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--decision-note" tabindex="-1" aria-label="Should the challenger take next week’s only review slot?"><h1 id="doc-docs--decision-note___should-the-challenger-take-next-weeks-only-review-slot">Should the challenger take next week’s only review slot?</h1>
+<p><strong>Keep the current ranking.</strong> At one slot per week both rankings capture two eventual wins. A lead of two wins in the first window disappears in the second. Tie ordering can leave the challenger one win behind.</p>
+<h2 id="doc-docs--decision-note___run-the-first-decision">Run the first decision</h2>
+<p>From the repository root, run these commands one at a time with the <a href="#doc-readme">documented runtime</a>. They create a new folder of fictional data next to the checkout. Use an empty destination. Leave the first folder unchanged for comparison.</p>
+<pre><code>python -I -B -S handoff.py --init ../forecast-trials-input
+python -I -B -S handoff.py --folder ../forecast-trials-input</code></pre>
+<p>Expect <strong><code>HOLD</code> (exit 3)</strong>. Check the <a href="docs/example-decision.json">first decision</a> before interpreting a nonzero exit. The program cannot authorize an operational change.</p>
+<h2 id="doc-docs--decision-note___change-one-thing">Change one thing</h2>
+<p>Create a second copy of the practice data.</p>
+<pre><code>python -I -B -S handoff.py --init ../forecast-trials-second</code></pre>
+<p>Drop the last row of <code>history.csv</code> in a practice copy. Keep the frozen eligible roster and selection budget.</p>
+<pre><code>python -I -B -S handoff.py --folder ../forecast-trials-second</code></pre>
+<p>Expect <strong><code>UNVERIFIED</code> (exit 4)</strong>. The comparison lacks an eligible observation. A missing score can change who wins the slot. Restore the full population before comparing either ranking. Compare the <a href="docs/changed-decision.json">second decision</a> with the first. An invalid or unverified input supplies no decision amounts.</p>
+<h2 id="doc-docs--decision-note___take-it-to-the-owner">Take it to the owner</h2>
+<p><strong>Forecast owner</strong> · Give the forecast owner the eligible roster, dated scores, outcome cutoff and tie rule. Show the result in each time window. Keep unresolved outcomes visible.</p>
+<p>Keep this note in the approved internal system. Use a reference to restricted evidence instead of copying rows into the note.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Record</th><th>What the next person needs</th></tr></thead><tbody><tr><td>Decision</td><td>The request, scope and action still blocked</td></tr><tr><td>Evidence</td><td>Source revision, cutoff with timezone and private reference</td></tr><tr><td>Accountability</td><td>Responsible owner, original deadline and next review time</td></tr><tr><td>Resolution</td><td>Decision, approving person, time and a way to check the result</td></tr></tbody></table></div>
+<h2 id="doc-docs--decision-note___check-the-next-cycle">Check the next cycle</h2>
+<p>Compare additional wins per fixed review slot on a later cohort. Report the range under alternate tie orders and the share still awaiting an outcome. Do not attribute causal lift to a replay.</p>
+<p><a href="#doc-docs--bring-your-data">Map your data</a> · <a href="#doc-docs--operator-guide">Operating limits</a> · <a href="#doc-readme">Return to Forecast Trials</a></p><p class="raw"><a href="docs/decision-note.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-docs--design--readme" tabindex="-1" aria-label="Type and illustrations"><h1 id="doc-docs--design--readme___type-and-illustrations">Type and illustrations</h1>
+<p>The original portfolio and Motive Graph drawings use the same ink, cobalt and paper palette as the sites. The drawings and marks retain their own ownership.</p>
+<p>The embedded typefaces come with their own terms. Read the notices for <a href="docs/design/geist-OFL.txt">Geist</a>, <a href="docs/design/ibm-plex-mono-OFL.txt">IBM Plex Mono</a> and <a href="docs/design/newsreader-OFL.txt">Newsreader</a>.</p><p class="raw"><a href="docs/design/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-forecast--history" tabindex="-1" aria-label="Would the ranking change a staffed review?"><h1 id="doc-forecast--history___would-the-ranking-change-a-staffed-review">Would the ranking change a staffed review?</h1>
+<p>Freeze the number of people sales can review before opening the later results. A score can improve on average while sending the desk to fewer eventual winners. This comparison counts wins among the selected opportunities at each cut. Reviewing the same deal in two weeks counts twice.</p>
+<pre><code>python -B -m forecast.capacity --input forecast/examples/history.csv --design forecast/examples/design.json --memo</code></pre>
+<p>The <a href="forecast/examples/history.csv">small file</a> has three opportunities and one slot at each of four cuts. Activity beats stage by two wins in the early window and loses two in the later window. Overall the recorded order gives a tie. Other resolutions of score ties put the difference between −1 and 0. Keep the baseline. Omit <code>--memo</code> to see week-level selections, displaced deals, segment counts and exclusions.</p>
+<p>The separate <code>python -B -m forecast.capacity --slots 6 --memo</code> example uses 448 synthetic predictions. Its +9 early and −8 late leave +1 overall. Moving ties at the staffing boundary can erase that lead. Do not mix the two example populations.</p>
+<h2 id="doc-forecast--history___prepare-a-retrospective">Prepare a retrospective</h2>
+<ol><li>Copy <a href="forecast/examples/design.json">design.json</a> and <a href="forecast/examples/history.csv">history.csv</a> into a private working folder. Record the baseline actually used, challenger, population, steward, source and fixed horizon. Use <code>synthetic: false</code> only for an authorized local study.</li><li>Recover the dated rule freeze, tie policy, staffing and later-window start from records that predate evaluation. Do not invent a historical freeze. If none exists, label the exercise exploratory and establish a prospective holdout.</li><li>Obtain a complete expected deal roster for each cut from a separate steward record. Use the same opaque deal and segment identifiers across files. Include the full eligible population, even if neither method picked a deal.</li><li>Set <code>as_of</code> to the evaluation date. Use one consistent end-of-day boundary. Intraday feeds need an upstream snapshot proving information was available at the decision time. Preserve the source and file digests privately.</li></ol>
+<div class="table" tabindex="0"><table><thead><tr><th>CSV field</th><th>Required evidence</th></tr></thead><tbody><tr><td><code>cut,deal,segment</code></td><td>One row per dated review opportunity and deal</td></tr><tr><td><code>latest_input,scored_at</code></td><td>Latest information available to either method, then scoring date. Neither may be later than the cut.</td></tr><tr><td><code>baseline,candidate</code></td><td>Probabilities from 0 to 1 as plain decimals, up to 18 fractional places</td></tr><tr><td><code>deadline</code></td><td>Cut plus the frozen 1–730 calendar days</td></tr><tr><td><code>outcome,recorded</code></td><td>State at the deadline, recorded on or after it. Use <code>won</code>, <code>lost</code> or <code>open</code>. Leave both blank when unknown.</td></tr><tr><td><code>tie_order</code></td><td>Whole number. Unique within each cut for <code>logged-order</code>. With <code>stable-id</code> the deal ID breaks ties.</td></tr></tbody></table></div>
+<p>All dates use <code>YYYY-MM-DD</code>. Rank higher scores first, using the frozen order for equal scores. A known open opportunity at the horizon counts as no on-time win. A missing result is unknown. Future information in an input invalidates the run. Missing roster members, immature cuts and outcomes unavailable as of evaluation withhold the affected cut. Resolve the source discrepancy and rerun before using a winner.</p>
+<h2 id="doc-forecast--history___read-the-limits">Read the limits</h2>
+<p>Inspect both periods, the deals displaced, staffing, the eligibility counts and the range under alternative tie orders. The range bounds selection ambiguity. It is not a confidence interval. A calibration statistic and the number of winners selected answer different questions. A change in observed selection says nothing about what a rep would have caused by reviewing a deal. Keep costs, contact limits and fairness review separate. No policy changes automatically.</p><p class="raw"><a href="forecast/HISTORY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-forecast--protocol" tabindex="-1" aria-label="Forecast protocol · before evaluation"><h1 id="doc-forecast--protocol___forecast-protocol--before-evaluation">Forecast protocol · before evaluation</h1>
+<p><strong>Question.</strong> Among deals open 30 days before their scheduled deadline, will a stage model improve when it also uses an evidence flag? The decision is whether to use that signal in an internal probability forecast. No contact or real-world action occurs. This independent synthetic experiment has no historical replay inputs.</p>
+<h2 id="doc-forecast--protocol___cohorts-and-clocks">Cohorts and clocks</h2>
+<p>Each Friday cohort has 28 unique deals. Every deal has a fixed deadline, three snapshots at 44, 30 and 16 days before the deadline, and a single outcome recorded at that deadline. Use calendar days in UTC. Everyone in this generated population is open at the 30-day cut. Keep every one of those deals. Take only the snapshot exactly 30 days before deadline. Exclude the earlier and later snapshots even if their fields seem more informative. An outcome of won counts as 1. Lost or still open at deadline counts as 0. The question is an on-time win. A later win would not alter it. Report open and lost counts separately.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Use</th><th>First forecast</th><th>Weeks</th><th>Deals</th><th>Purpose</th></tr></thead><tbody><tr><td>Train</td><td>2024-01-05</td><td>32</td><td>896</td><td>Fit stage and evidence rates</td></tr><tr><td>Select</td><td>2024-10-04</td><td>12</td><td>336</td><td>Choose one mixing weight</td></tr><tr><td>Evaluate</td><td>2025-02-07</td><td>16</td><td>448</td><td>Compare fixed forecasts</td></tr></tbody></table></div>
+<p>All deadlines for one block precede the earliest snapshot of the next. A deal belongs to exactly one block. The 16-week evaluation and two equal eight-week diagnostic periods were chosen in advance. This fixed budget gives 224 independent generated deals per diagnostic period. It has no formal power guarantee. The simulator deliberately changes the meaning of the flag in the second half of the evaluation. This stress condition is known to the designer. Outcomes are uninspected when choosing the policy. The generator is deterministic, with no rerolls.</p>
+<h2 id="doc-forecast--protocol___fixed-policies">Fixed policies</h2>
+<ul><li>For each of three stages, estimate the training rate as (wins + 1) / (deals + 2).</li><li>Within a stage and flag, smooth the training rate toward the stage rate with 16 equivalent prior deals. Compare mixtures of 0, 0.5 and 1 times this finer estimate with the balance on the stage rate. Choose the minimum mean Brier score on selection, breaking ties toward the smaller weight. No refitting.</li><li>A probability of at least 0.5 includes a deal in the likely-wins count. Report both directions of change. An all-out policy includes none and assigns zero probability everywhere. It is a reference for this counting decision. No causal effect is estimated.</li></ul>
+<h2 id="doc-forecast--protocol___report-and-reverse">Report and reverse</h2>
+<p>Report mean squared probability error on the identical cohort for both forecasts, as well as the zero reference. Report relative improvement as (baseline minus selected) divided by baseline only for a positive baseline. State raw win, loss and open counts. Use five fixed equal-width calibration bins, left-closed with 1 included in the last, preserving empty bins.</p>
+<p>For each window compute the paired change in Brier score, selected minus stage. Resample complete deals within that window, drawing the original number with replacement 3,000 times. Use the stated seed and nearest-rank 2.5th and 97.5th percentiles. These descriptive intervals condition on the fitted rules, observed population and simulator. They exclude selection uncertainty and do not adjust for multiple windows or shared real-world shocks.</p>
+<p>A window advances for review only when the upper endpoint is strictly below zero. Require both the complete evaluation and last eight weeks to advance. Otherwise retain the stage baseline. Report a change of verdict between halves in either direction and keep the rule fixed regardless of the result. The visible evaluation becomes reference data after inspection.</p><p class="raw"><a href="forecast/PROTOCOL.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-forecast--readme" tabindex="-1" aria-label="Can an extra signal keep earning its place?"><h1 id="doc-forecast--readme___can-an-extra-signal-keep-earning-its-place">Can an extra signal keep earning its place?</h1>
+<p><strong>Keep the stage forecast.</strong> An evidence flag helped on the selection cohort. It added 70 deals to the likely-wins count on a later test and increased mean squared probability error by 7.08%. This is a synthetic stress test. The <a href="forecast/cohorts.py">generator</a> deliberately reverses the meaning of the flag halfway through the evaluation.</p>
+<h2 id="doc-forecast--readme___reproduce-from-the-repository-root">Reproduce from the repository root</h2>
+<pre><code>python -B -m forecast.freeze
+python -B -m forecast.evaluate
+python -B checks/forecast_sql.py
+python -B -m unittest forecast.test_forecast -v</code></pre>
+<p>Use Python 3.12. The commands require only the standard library. The first refits on 896 training deals and reproduces the <a href="forecast/fixed/rule.json">rule</a> chosen on 336 later selection deals. The second checks the frozen inputs, regenerates the 448 evaluation deals and checks every <a href="forecast/observed/predictions.csv">prediction</a> and <a href="forecast/observed/summary.json">summary</a>. Both generation commands accept <code>--write-new DIRECTORY</code> to save separate copies to a new directory. The evaluation always reads the frozen rule in this checkout. The third check uses independent SQL against CSVs. It compares the fitted probabilities, chosen weight, nine scores, count thresholds and 45 calibration cells. Bootstrap intervals are reproduced by the Python evaluator.</p>
+<h2 id="doc-forecast--readme___what-changed">What changed?</h2>
+<p>The <a href="#doc-forecast--protocol">protocol</a>, generator, training inputs, selection data and fitted policy were committed at <code>6007b9302725cc6ac8e56a37a40c1ed0d35b565b</code> before generating the later outcomes. Selection Brier scores were 0.215193 for stage alone, 0.191918 for an equal mixture and 0.182421 for the full conditional forecast. The lowest error fixed the weight at one.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Later period</th><th>Deals</th><th>Stage Brier</th><th>Selected Brier</th><th>Selected minus stage, paired 95% interval</th><th>Decision</th></tr></thead><tbody><tr><td>First eight weeks</td><td>224</td><td>0.216502</td><td>0.167660</td><td>−0.048842 [−0.067312, −0.030892]</td><td>Review</td></tr><tr><td>Last eight weeks</td><td>224</td><td>0.212426</td><td>0.291634</td><td>+0.079207 [+0.059981, +0.096999]</td><td>Retain stage</td></tr><tr><td>All sixteen weeks</td><td>448</td><td>0.214464</td><td>0.229647</td><td>+0.015183 [+0.000932, +0.029732]</td><td>Retain stage</td></tr></tbody></table></div>
+<p>Lower Brier scores are better. Always predicting zero scores 0.415179 on all 448 deals. Across the entire evaluation, stage includes 145 deals at probability 0.5 or higher. The challenger includes 215, adding 70 and removing none. The protocol requires improvement on the full and late periods. Neither clears that gate.</p>
+<h2 id="doc-forecast--readme___check-the-probabilities">Check the probabilities</h2>
+<p>Each row is a fixed probability band. The final band includes 100%. Entries give count, average forecast and observed win share.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Band</th><th>Stage</th><th>With evidence flag</th></tr></thead><tbody><tr><td>0–20%</td><td>152 · 18.2% · 21.1%</td><td>83 · 3.6% · 22.9%</td></tr><tr><td>20–40%</td><td>0 · undefined</td><td>150 · 30.0% · 28.7%</td></tr><tr><td>40–60%</td><td>151 · 44.4% · 41.1%</td><td>71 · 51.3% · 54.9%</td></tr><tr><td>60–80%</td><td>145 · 68.4% · 63.4%</td><td>70 · 61.0% · 45.7%</td></tr><tr><td>80–100%</td><td>0 · undefined</td><td>74 · 85.6% · 71.6%</td></tr></tbody></table></div>
+<p>The strongest warning appears in the lowest flag band. Nineteen of 83 won despite an average forecast near 4%. The flag changed meaning, yet the fitted model kept using the older relationship.</p>
+<h2 id="doc-forecast--readme___counting-and-limitations">Counting and limitations</h2>
+<p>There are 5,040 dated snapshots for 1,680 distinct deals across three chronological blocks. The evaluation has 1,344 snapshots and 448 independent outcomes, with 186 wins, 184 losses and 78 still open at deadline. Those 78 remain in the denominator as zero on-time wins. The 16-day snapshot contains an intentionally revealing field to catch leakage. Tests alter the excluded snapshots and outcomes to check that the 30-day probabilities stay fixed.</p>
+<p>The seeds for 3,000 paired deal resamples are 277296 for all weeks, 277297 for the first half and 277298 for the last. This is a fixed, visible experiment with no actual company data. A later forecasting policy needs new evaluation records. No causal, production or past performance claim follows.</p><p class="raw"><a href="forecast/README.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-contributing" tabindex="-1" aria-label="Report a discrepancy"><h1 id="doc-contributing___reproduce-a-discrepancy">Reproduce a discrepancy</h1>
+<p>Start from a fresh copy of Forecast Trials 0.3.0 with Python 3.12. Run <code>python -I -B -S try_case.py</code> from its root. Keep the first result, then vary one input in a separate fictional copy. Record the command, changed field, expected decision, actual decision and the evidence that would reverse it. Check both a refusal and its repair. Include the original deadline, currency and scope where relevant.</p>
+<p>Do not upload real records. The maintainer handles changes and releases. Read <a href="#doc-security">safe use and reporting</a> before sharing any reproduction.</p><p class="raw"><a href="CONTRIBUTING.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article>
+<article id="doc-security" tabindex="-1" aria-label="Safe use"><h1 id="doc-security___safe-use-of-forecast-trials">Safe use of Forecast Trials</h1>
+<p>This local example has no production access controls. Use the supplied fictional data first. For any later evaluation, confirm the right to process the exact input fields and define access, retention and deletion before collecting records. Use a trusted local folder with a separate output directory. Treat reports as sensitive. Never attach actual exports, credentials, database files or unredacted screenshots to an issue.</p>
+<p>Use pseudonymous deal IDs. Protect dated outcomes, seller-level information and segment counts. Check that every score uses only inputs available by its historical decision.</p>
+<h2 id="doc-security___report-a-concern">Report a concern</h2>
+<p>The maintainer is <strong>samuelgtm</strong>. Pause use of the affected copy. Record the edition, command, expected behavior and a minimal invented input. Keep security reports private. Use an established confidential channel with the maintainer if you already have one. If you do not, retain the report locally until a verified channel is available. No public inbox or response time is promised.</p>
+<p>If an output may have affected a real decision, notify the responsible system owner through your own approved process. A replay of this example cannot reverse an action in another system.</p>
+<h2 id="doc-security___private-reporting-on-github">Private reporting on GitHub</h2>
+<p>If the Security tab offers <strong>Report a vulnerability</strong>, use the private form with fictional data. Otherwise use a verified private channel with <strong>samuelgtm</strong>. Keep the report local until a private channel is available. Never post sensitive details in an issue or a pull request.</p><p class="raw"><a href="SECURITY.md">Markdown source</a> · <a href="#doc-readme">Back to overview</a></p></article></main></div>
+<script>
+const pages=[...document.querySelectorAll('article')], items=[...document.querySelectorAll('nav a')]
+const aside=document.querySelector('aside'), menu=aside.querySelector('button'), search=document.querySelector('#find')
+const index=pages.map((p,i)=>(items[i].textContent+' '+p.textContent).toLowerCase())
+function filter(){
+  const words=search.value.toLowerCase().trim().split(/\s+/)
+  items.forEach((item,i)=>{item.hidden=!words.every(w=>index[i].includes(w))})
+  document.querySelector('.nothing').hidden=items.some(el=>!el.hidden)
+}
+function setMenu(open){
+  aside.classList.toggle('open',open)
+  menu.setAttribute('aria-expanded',String(open))
+  if(open) search.focus()
+}
+function display(focus){
+  const target=document.getElementById(location.hash.slice(1))||pages[0]
+  const here=target.closest('article')||pages[0]
+  setMenu(false)
+  if(search.value){search.value="";filter()}
+  items.forEach((a,i)=>{
+    pages[i].hidden=pages[i]!==here
+    if (pages[i]===here) a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  })
+  if (focus) here.focus({preventScroll:true})
+  if(here===target) window.scrollTo(0,0)
+  else target.scrollIntoView()
+}
+search.addEventListener('input',filter)
+menu.addEventListener('click',()=>setMenu(!aside.classList.contains('open')))
+aside.addEventListener('keydown',e=>{if(e.key==='Escape'&&aside.classList.contains('open')){setMenu(false);menu.focus()}})
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a')
+  if (link&&link.hash&&link.hash===location.hash&&link.pathname===location.pathname) display(true)
+})
+window.addEventListener('hashchange',()=>display(true))
+document.documentElement.classList.add('enhanced')
+display(false)
+</script></body></html>

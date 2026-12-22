@@ -1,0 +1,19 @@
+{
+  "authority": "none",
+  "checked": [],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {},
+  "mode": "supplied",
+  "next": "Restore the frozen design, complete eligible roster and dated outcomes. Avoid selecting cutoffs after scoring.",
+  "owner": "Forecast owner",
+  "reason": "INCOMPLETE",
+  "schema": "revenue-decision/1",
+  "state": "UNVERIFIED",
+  "unchecked": [
+    "Future lift",
+    "Effect of taking an action",
+    "Authorization to replace a model"
+  ],
+  "workflow": "forecast-trials"
+}

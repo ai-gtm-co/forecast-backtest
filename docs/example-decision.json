@@ -1,0 +1,36 @@
+{
+  "authority": "none",
+  "checked": [
+    "Frozen budget and weekly roster",
+    "Bounded incremental wins",
+    "Early and late cohort floors"
+  ],
+  "edition": "0.3.0",
+  "external_actions": 0,
+  "facts": {
+    "additional_wins_range": [
+      -1,
+      0
+    ],
+    "both_windows_nonnegative": false,
+    "captured_baseline": 2,
+    "captured_candidate": 2,
+    "early_difference": 2,
+    "late_difference": -2,
+    "selection_changes": 4,
+    "weekly_slots": 1,
+    "worst_case_positive": false
+  },
+  "input_sha256": "e3089f5244b0c9201e82d8ca1402021e0cc793947bfc85536771284473d8908e",
+  "mode": "example",
+  "next": "Keep the baseline. Check unresolved outcomes and later weeks before replacing the ranking.",
+  "owner": "Forecast owner",
+  "schema": "revenue-decision/1",
+  "state": "HOLD",
+  "unchecked": [
+    "Future lift",
+    "Effect of taking an action",
+    "Authorization to replace a model"
+  ],
+  "workflow": "forecast-trials"
+}

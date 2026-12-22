@@ -1,0 +1,477 @@
+{
+  "policy": "RETAIN_STAGE",
+  "population": "synthetic | one outcome per deal | 30 days",
+  "rule_revision": "6007b9302725cc6ac8e56a37a40c1ed0d35b565b",
+  "schema": "forecast-report/1",
+  "window_reversal": true,
+  "windows": {
+    "complete": {
+      "added": 70,
+      "brier": {
+        "selected": 0.22964684,
+        "stage": 0.21446423,
+        "zero": 0.41517857
+      },
+      "calibration": {
+        "selected": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.03647587,
+            "n": 83,
+            "observed_rate": 0.22891566,
+            "upper": 0.2,
+            "wins": 19
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": 0.29961677,
+            "n": 150,
+            "observed_rate": 0.28666667,
+            "upper": 0.4,
+            "wins": 43
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": 0.51347933,
+            "n": 71,
+            "observed_rate": 0.54929577,
+            "upper": 0.6,
+            "wins": 39
+          },
+          {
+            "lower": 0.6,
+            "mean_probability": 0.61008926,
+            "n": 70,
+            "observed_rate": 0.45714286,
+            "upper": 0.8,
+            "wins": 32
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": 0.85602077,
+            "n": 74,
+            "observed_rate": 0.71621622,
+            "upper": 1.0,
+            "wins": 53
+          }
+        ],
+        "stage": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.18181818,
+            "n": 152,
+            "observed_rate": 0.21052632,
+            "upper": 0.2,
+            "wins": 32
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.4,
+            "wins": 0
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": 0.4440678,
+            "n": 151,
+            "observed_rate": 0.41059603,
+            "upper": 0.6,
+            "wins": 62
+          },
+          {
+            "lower": 0.6,
+            "mean_probability": 0.68373494,
+            "n": 145,
+            "observed_rate": 0.63448276,
+            "upper": 0.8,
+            "wins": 92
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 1.0,
+            "wins": 0
+          }
+        ],
+        "zero": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.0,
+            "n": 448,
+            "observed_rate": 0.41517857,
+            "upper": 0.2,
+            "wins": 186
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.4,
+            "wins": 0
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.6,
+            "wins": 0
+          },
+          {
+            "lower": 0.6,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.8,
+            "wins": 0
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 1.0,
+            "wins": 0
+          }
+        ]
+      },
+      "deals": 448,
+      "decision": "RETAIN_STAGE",
+      "included": {
+        "selected": 215,
+        "stage": 145,
+        "zero": 0
+      },
+      "outcomes": {
+        "lost": 184,
+        "open": 78,
+        "won": 186
+      },
+      "paired_95": [
+        0.00093197,
+        0.02973222
+      ],
+      "relative_improvement": -0.07079322,
+      "removed": 0,
+      "resample_seed": 277296,
+      "selected_minus_stage": 0.01518261
+    },
+    "early": {
+      "added": 33,
+      "brier": {
+        "selected": 0.16766005,
+        "stage": 0.21650209,
+        "zero": 0.40178571
+      },
+      "calibration": {
+        "selected": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.03647587,
+            "n": 37,
+            "observed_rate": 0.02702703,
+            "upper": 0.2,
+            "wins": 1
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": 0.29552508,
+            "n": 76,
+            "observed_rate": 0.27631579,
+            "upper": 0.4,
+            "wins": 21
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": 0.51347933,
+            "n": 38,
+            "observed_rate": 0.34210526,
+            "upper": 0.6,
+            "wins": 13
+          },
+          {
+            "lower": 0.6,
+            "mean_probability": 0.61008926,
+            "n": 33,
+            "observed_rate": 0.60606061,
+            "upper": 0.8,
+            "wins": 20
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": 0.85602077,
+            "n": 40,
+            "observed_rate": 0.875,
+            "upper": 1.0,
+            "wins": 35
+          }
+        ],
+        "stage": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.18181818,
+            "n": 68,
+            "observed_rate": 0.20588235,
+            "upper": 0.2,
+            "wins": 14
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.4,
+            "wins": 0
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": 0.4440678,
+            "n": 78,
+            "observed_rate": 0.35897436,
+            "upper": 0.6,
+            "wins": 28
+          },
+          {
+            "lower": 0.6,
+            "mean_probability": 0.68373494,
+            "n": 78,
+            "observed_rate": 0.61538462,
+            "upper": 0.8,
+            "wins": 48
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 1.0,
+            "wins": 0
+          }
+        ],
+        "zero": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.0,
+            "n": 224,
+            "observed_rate": 0.40178571,
+            "upper": 0.2,
+            "wins": 90
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.4,
+            "wins": 0
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.6,
+            "wins": 0
+          },
+          {
+            "lower": 0.6,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.8,
+            "wins": 0
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 1.0,
+            "wins": 0
+          }
+        ]
+      },
+      "deals": 224,
+      "decision": "REVIEW",
+      "included": {
+        "selected": 111,
+        "stage": 78,
+        "zero": 0
+      },
+      "outcomes": {
+        "lost": 95,
+        "open": 39,
+        "won": 90
+      },
+      "paired_95": [
+        -0.06731161,
+        -0.03089209
+      ],
+      "relative_improvement": 0.22559617,
+      "removed": 0,
+      "resample_seed": 277297,
+      "selected_minus_stage": -0.04884204
+    },
+    "late": {
+      "added": 37,
+      "brier": {
+        "selected": 0.29163363,
+        "stage": 0.21242636,
+        "zero": 0.42857143
+      },
+      "calibration": {
+        "selected": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.03647587,
+            "n": 46,
+            "observed_rate": 0.39130435,
+            "upper": 0.2,
+            "wins": 18
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": 0.30381906,
+            "n": 74,
+            "observed_rate": 0.2972973,
+            "upper": 0.4,
+            "wins": 22
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": 0.51347933,
+            "n": 33,
+            "observed_rate": 0.78787879,
+            "upper": 0.6,
+            "wins": 26
+          },
+          {
+            "lower": 0.6,
+            "mean_probability": 0.61008926,
+            "n": 37,
+            "observed_rate": 0.32432432,
+            "upper": 0.8,
+            "wins": 12
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": 0.85602077,
+            "n": 34,
+            "observed_rate": 0.52941176,
+            "upper": 1.0,
+            "wins": 18
+          }
+        ],
+        "stage": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.18181818,
+            "n": 84,
+            "observed_rate": 0.21428571,
+            "upper": 0.2,
+            "wins": 18
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.4,
+            "wins": 0
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": 0.4440678,
+            "n": 73,
+            "observed_rate": 0.46575342,
+            "upper": 0.6,
+            "wins": 34
+          },
+          {
+            "lower": 0.6,
+            "mean_probability": 0.68373494,
+            "n": 67,
+            "observed_rate": 0.65671642,
+            "upper": 0.8,
+            "wins": 44
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 1.0,
+            "wins": 0
+          }
+        ],
+        "zero": [
+          {
+            "lower": 0.0,
+            "mean_probability": 0.0,
+            "n": 224,
+            "observed_rate": 0.42857143,
+            "upper": 0.2,
+            "wins": 96
+          },
+          {
+            "lower": 0.2,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.4,
+            "wins": 0
+          },
+          {
+            "lower": 0.4,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.6,
+            "wins": 0
+          },
+          {
+            "lower": 0.6,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 0.8,
+            "wins": 0
+          },
+          {
+            "lower": 0.8,
+            "mean_probability": null,
+            "n": 0,
+            "observed_rate": null,
+            "upper": 1.0,
+            "wins": 0
+          }
+        ]
+      },
+      "deals": 224,
+      "decision": "RETAIN_STAGE",
+      "included": {
+        "selected": 104,
+        "stage": 67,
+        "zero": 0
+      },
+      "outcomes": {
+        "lost": 89,
+        "open": 39,
+        "won": 96
+      },
+      "paired_95": [
+        0.05998095,
+        0.09699851
+      ],
+      "relative_improvement": -0.3728693,
+      "removed": 0,
+      "resample_seed": 277298,
+      "selected_minus_stage": 0.07920727
+    }
+  }
+}

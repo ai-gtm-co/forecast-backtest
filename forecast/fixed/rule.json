@@ -1,0 +1,63 @@
+{
+  "bins": 5,
+  "include_at": 0.5,
+  "inputs": {
+    "select-outcomes.csv": "c2d07d5a11a7102893c3f7118973d42f5fec9ee4a9499c7c90b9004f26d11571",
+    "select-snapshots.csv": "e7be22462902fc4f3bc978ea097c3fb610f18b27a8640e672395b1acfcde6fbc",
+    "train-outcomes.csv": "744cff718aa88ec86a14f1a1b58e679da0b33dda71e652994ad6285b7b79cf2c",
+    "train-snapshots.csv": "fb37f3b33ba7d59605eb20569b64f6a625b514c23152815f060857278b7b7666"
+  },
+  "late_start": "2025-04-04",
+  "lead_days": 30,
+  "model": {
+    "conditional": {
+      "initial": {
+        "0": 0.03647586980920314,
+        "1": 0.3420216147488875
+      },
+      "proposal": {
+        "0": 0.5134793316914065,
+        "1": 0.8560207681554949
+      },
+      "qualified": {
+        "0": 0.2634941329856584,
+        "1": 0.6100892588506669
+      }
+    },
+    "stage": {
+      "initial": 0.18181818181818182,
+      "proposal": 0.6837349397590361,
+      "qualified": 0.4440677966101695
+    }
+  },
+  "replicates": 3000,
+  "required_windows": [
+    "complete",
+    "late"
+  ],
+  "review_if_upper_below": 0,
+  "schema": "forecast-rule/1",
+  "seed": 277296,
+  "selection": [
+    {
+      "brier": 0.21519283895676591,
+      "weight": 0.0
+    },
+    {
+      "brier": 0.19191780176320372,
+      "weight": 0.5
+    },
+    {
+      "brier": 0.18242110565885444,
+      "weight": 1.0
+    }
+  ],
+  "selection_deals": 336,
+  "sources": {
+    "PROTOCOL.md": "d74eb2ae694a7e1f048158493d443e3b13f69ac7f61d07a8c7235cfbaaa44318",
+    "cohorts.py": "71c8ada4f5de4c990efd024496cdf0d8c30e1edd02c74e3e18a49d3d9e867e22",
+    "freeze.py": "3ae56645a7aa170791e42d007a86c8e655f3fcb7085fd26cebf5101dff616acc"
+  },
+  "training_deals": 896,
+  "weight": 1.0
+}

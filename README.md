@@ -13,6 +13,8 @@
 | **Read** | Selected wins, changes in the review queue and the range of possible differences when tied scores change the order. |
 | **Forecast owner** | Review the weakest period and the effect of tie order before replacing the baseline. A better historical selection cannot demonstrate causal lift. |
 
+Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
+
 ## When the lead reverses
 
 One fictional slot per week. The challenger selects two more winners early, then gives both back in the later window.

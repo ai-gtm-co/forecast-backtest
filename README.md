@@ -54,6 +54,37 @@ At one slot a week the early lead reverses in the later window. Keep the current
 
 [Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the pipeline route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#pipeline)
 
+## Challenge a forecast with fixed review capacity
+
+**Bring these records.** Weekly deal history and a frozen design with the selection budget, timing and outcome rules. [Field map](docs/bring-your-data.md#input-map) · [Next review](https://github.com/ai-gtm-co/weekly-close)
+
+From this checkout, use Python 3.12. Create `../packets` once in a private folder outside Git. The first command creates a fictional packet. The second produces a local decision.
+
+~~~sh
+python -I -B -S agent.py init ../packets/forecast-backtest
+python -I -B -S agent.py run ../packets/forecast-backtest --save ../forecast-backtest-decision.json
+~~~
+
+**Expected result · `HOLD`.** The challenger gains two wins early and loses two later. Keep the baseline while the later result is unresolved. A business hold exits with code 3.
+
+For a real review, build a separate packet from one authorized export set. Replace every sample file together and use fresh output names. The required paths inside `forecast-backtest/` are `design.json`, `history.csv`.
+
+<details>
+<summary>Open this review in Revenue desk</summary>
+
+Use the matching [Revenue Skills installation](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md) alongside this checkout. Start here, then switch into the sibling directory.
+
+~~~sh
+cd ../revenue-skills
+python -I -B -S gtm.py workspace ../packets --out ../forecast-backtest-cut
+python -I -B -S gtm.py run-all ../forecast-backtest-cut --exports ../packets --only forecast-backtest --out ../forecast-backtest-checks
+python -I -B -S gtm.py dashboard ../forecast-backtest-cut --run ../forecast-backtest-checks --out ../forecast-backtest-desk.html
+~~~
+
+Open the local HTML file and select **Reviews** for the finding, next step and reviewer. Keep `forecast-backtest-checks/run.json` with the source cut. The [complete forecast review](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/team.md#forecast) requires the other packets too.
+
+</details>
+
 ## Use your own data
 
 Use Python 3.12 in the project root. Start in a private workspace with a new sibling folder. The first command creates sample files. The second reads that folder locally.

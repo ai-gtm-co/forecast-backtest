@@ -5,6 +5,8 @@
 
 **Test a new deal ranking against the queue your managers could actually review.** Freeze the candidates and scores at each decision date. Give the current policy and challenger the same number of slots.
 
+[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [History format](forecast/HISTORY.md) &nbsp; · &nbsp; [Ranking logic](forecast/capacity.py)
 
 | A fair comparison at fixed capacity | What to expect |

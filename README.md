@@ -5,7 +5,7 @@
 
 **Test a new deal ranking against the queue your managers could actually review.** Freeze the candidates and scores at each decision date. Give the current policy and challenger the same number of slots.
 
-[Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
+[Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [History format](forecast/HISTORY.md) &nbsp; · &nbsp; [Ranking logic](forecast/capacity.py)
 
@@ -39,6 +39,20 @@ python -B -m forecast.capacity --input forecast/examples/history.csv --design fo
 | All wins selected | 2 | 2 | 0 |
 
 **Keep the baseline.** A different order among tied scores could put the challenger one win behind. The range describes selection ambiguity. Reviewing a deal does not prove a rep caused the win.
+
+## Should the challenger take the review slot?
+
+Fictional replay with one change to the input.
+
+| Frozen history | All eligible deals | One deal missing |
+| --- | --- | --- |
+| Wins captured by baseline | 2 wins | Unknown |
+| Wins captured by challenger | 2 wins | Unknown |
+| Review | [HOLD](docs/example-decision.json) | [UNVERIFIED](docs/changed-decision.json) |
+
+At one slot a week the early lead reverses in the later window. Keep the current ranking until the full population and tie sensitivity can be checked.
+
+[Reproduce the change](docs/bring-your-data.md) · [Copy an agent prompt](docs/starter.md) · [See the pipeline route](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/routes.md#pipeline)
 
 ## Use your own data
 

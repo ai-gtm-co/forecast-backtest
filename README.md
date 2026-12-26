@@ -27,6 +27,8 @@ Run `python -I -B -S handoff.py --example --brief` for a short decision with the
 
 Keep the scores you actually had at decision time. [Save a score-only cut](docs/capture.md), then pair it with outcomes once the observation window has elapsed. The comparison uses the original roster, review budget and tie order. Missing evidence stays visible.
 
+For a separate fictional experiment, [compare four review slots under ties and missing outcomes](docs/ranking.md). Replay the same queue with three different outcome registers and inspect calibration by segment.
+
 ## When the lead reverses
 
 One fictional slot per week. The challenger selects two more winners early, then gives both back in the later window.

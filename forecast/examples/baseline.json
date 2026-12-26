@@ -1,0 +1,17 @@
+{
+  "schema": "fictional-outcomes/1",
+  "scope": "fictional-north",
+  "cut_id": "F-09",
+  "deadline": "2027-04-04T12:00:00Z",
+  "scenario": "baseline",
+  "events": [
+    {"event_id":"V1","id":"A","recorded_at":"2027-04-05T10:00:00Z","verdict":"lost","correction_of":null},
+    {"event_id":"V2","id":"B","recorded_at":"2027-04-05T10:00:00Z","verdict":"lost","correction_of":null},
+    {"event_id":"V3","id":"C","recorded_at":"2027-04-05T10:00:00Z","verdict":"won","correction_of":null},
+    {"event_id":"V4","id":"D","recorded_at":"2027-04-05T10:00:00Z","verdict":"won","correction_of":null},
+    {"event_id":"V5","id":"E","recorded_at":"2027-04-05T10:00:00Z","verdict":"lost","correction_of":null},
+    {"event_id":"V6","id":"F","recorded_at":"2027-04-05T10:00:00Z","verdict":"lost","correction_of":null},
+    {"event_id":"V7","id":"G","recorded_at":"2027-04-05T10:00:00Z","verdict":"won","correction_of":null},
+    {"event_id":"V8","id":"H","recorded_at":"2027-04-05T10:00:00Z","verdict":"won","correction_of":null}
+  ]
+}

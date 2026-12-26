@@ -17,6 +17,10 @@
 
 Run `python -I -B -S handoff.py --example --brief` for a short decision with the example files. Add `--brief` to your `--folder` command for the same view of a private export. The saved JSON keeps the exact values for reconciliation.
 
+## Start collecting this Friday
+
+Keep the scores you actually had at decision time. [Save a score-only cut](docs/capture.md), then pair it with outcomes once the observation window has elapsed. The comparison uses the original roster, review budget and tie order. Missing evidence stays visible.
+
 ## When the lead reverses
 
 One fictional slot per week. The challenger selects two more winners early, then gives both back in the later window.

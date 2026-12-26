@@ -1,0 +1,15 @@
+{
+  "schema": "fictional-pilot-cost/1",
+  "options": {
+    "eliminate":   {"implementation_cents": 1800, "unit_cents": 0,  "gross_minutes": 8, "review_minutes": 0, "residual_error_cents": 112},
+    "simplify":    {"implementation_cents": 2400, "unit_cents": 2,  "gross_minutes": 3, "review_minutes": 1, "residual_error_cents": 80},
+    "standardize": {"implementation_cents": 4000, "unit_cents": 5,  "gross_minutes": 5, "review_minutes": 1, "residual_error_cents": 56},
+    "assist":      {"implementation_cents": 8500, "unit_cents": 11, "gross_minutes": 7, "review_minutes": 2, "residual_error_cents": 30},
+    "automate":    {"implementation_cents": 18000,"unit_cents": 25, "gross_minutes": 8, "review_minutes": 1, "residual_error_cents": 68}
+  },
+  "scenarios": {
+    "conservative": {"baseline_error_cents": 96,  "extra_error_cents": 12, "extra_review_minutes": 1, "lost_minutes": 1},
+    "central":      {"baseline_error_cents": 110, "extra_error_cents": 0,  "extra_review_minutes": 0, "lost_minutes": 0},
+    "adverse":      {"baseline_error_cents": 80,  "extra_error_cents": 46, "extra_review_minutes": 4, "lost_minutes": 3}
+  }
+}

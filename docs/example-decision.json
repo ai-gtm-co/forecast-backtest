@@ -5,7 +5,7 @@
     "Bounded incremental wins",
     "Early and late cohort floors"
   ],
-  "edition": "0.3.0",
+  "edition": "0.4.0",
   "external_actions": 0,
   "facts": {
     "additional_wins_range": [
@@ -21,7 +21,7 @@
     "weekly_slots": 1,
     "worst_case_positive": false
   },
-  "input_sha256": "e3089f5244b0c9201e82d8ca1402021e0cc793947bfc85536771284473d8908e",
+  "input_sha256": "08757178c0eb18c86e7d43922469d03c0836b26b9d2bca6a59b2c2c28b8d139d",
   "mode": "example",
   "next": "Keep the baseline. Check unresolved outcomes and later weeks before replacing the ranking.",
   "owner": "Forecast owner",

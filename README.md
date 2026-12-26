@@ -5,6 +5,12 @@
 
 **Test a new deal ranking against the queue your managers could actually review.** Freeze the candidates and scores at each decision date. Give the current policy and challenger the same number of slots.
 
+```sh
+python -I -B -S handoff.py --example --brief
+```
+
+**HOLD (3).** The candidate gains two wins in the early window and loses two in the later one. Keep the existing queue until the evidence is stronger. Run locally with Python 3.12.
+
 [Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [History format](forecast/HISTORY.md) &nbsp; · &nbsp; [Ranking logic](forecast/capacity.py)
@@ -154,6 +160,6 @@ If a historical score contains later information, reconstruct the cutoff first. 
 
 ## Scope and feedback
 
-Version 0.3.0. All worked records are fictional. See the [MIT license](LICENSE). See the [scope and exclusions](NOTICE.md). Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
+Version 0.4.0. All worked records are fictional. [MIT license](LICENSE) · [Scope and exclusions](NOTICE.md). Open [Handbook.html](Handbook.html) locally to search the guides. On GitHub, HTML links display source code. Keep operational records outside the checkout. [Safe use and reporting](SECURITY.md) · [Reproduce a discrepancy](CONTRIBUTING.md)
 
 [Type and illustration notices](docs/design/README.md)

@@ -11,6 +11,10 @@ python -I -B -S handoff.py --example --brief
 
 **HOLD (3).** The candidate gains two wins in the early window and loses two in the later one. Keep the existing queue until the evidence is stronger. Run locally with Python 3.12.
 
+**Try with a coding agent**
+
+> Run the example, then help me compare our current ranking with a challenger. Hold review capacity fixed, separate early and late outcomes and flag any inputs unavailable on the ranking date. Tell me what could reverse the recommendation.
+
 [Agent starter](docs/starter.md) · [CSV templates](docs/export-fields.md) · [Map exports and run an agent review](docs/agent-run.md) · [Compare runs](docs/agent-run.md#compare-two-reviews)
 
 [**Use your data**](#use-your-own-data) &nbsp; · &nbsp; [Output JSON](docs/example-decision.json) &nbsp; · &nbsp; [History format](forecast/HISTORY.md) &nbsp; · &nbsp; [Ranking logic](forecast/capacity.py)

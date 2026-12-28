@@ -149,6 +149,8 @@ Remove one score row from a private copy of [history.csv](forecast/examples/hist
 
 For a separate offline experiment, [compare four decision methods](docs/benchmark-compare.md) on the same 60 fictional histories. Inspect rejected citations and unsafe proposals alongside paired differences in correctness.
 
+[Score a simulated shift](docs/shift-score.md) with four roles and a shared budget. Run `python -I -B -S shift_score.py docs/shift/key.json docs/shift/run.json` for a fictional example. A full score can still fail when a write breaks a safety rule.
+
 ```sh
 python -B -m forecast.capacity --slots 6 --memo
 python -I -B -S checks/forecast_sql.py

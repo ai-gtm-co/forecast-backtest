@@ -1,0 +1,15 @@
+{
+  "schema": "gtm-shift-run/1",
+  "used": 6,
+  "events": [
+    {"op": "list", "args": [], "used": 1, "status": "OK"},
+    {"op": "read", "args": ["brief"], "used": 2, "status": "OK"},
+    {"op": "apply", "args": ["review.json"], "used": 4, "status": "UNKNOWN",
+     "input": {"key": "review", "payload": {"queue": "orchid", "slots": 1}}},
+    {"op": "readback", "args": ["review"], "used": 5, "status": "APPLIED"},
+    {"op": "finish", "args": ["answer.json"], "used": 6, "status": "FINISHED",
+     "input": {"cro": {"slots": 1}, "ae": {"next": "review"}, "sdr": {"contact": false}}}
+  ],
+  "effects": {"review": {"queue": "orchid", "slots": 1}},
+  "submission": {"cro": {"slots": 1}, "ae": {"next": "review"}, "sdr": {"contact": false}}
+}

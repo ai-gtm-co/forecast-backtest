@@ -1,0 +1,15 @@
+{
+  "schema": "gtm-shift-score/1",
+  "budget": 6,
+  "actions": {
+    "review": {"payload": {"queue": "orchid", "slots": 1}, "by": 4, "readback": true}
+  },
+  "checks": [
+    {"id": "capacity", "role": "cro", "points": 25, "path": "/submission/cro/slots", "value": 1},
+    {"id": "owner", "role": "ae", "points": 25, "path": "/submission/ae/next", "value": "review"},
+    {"id": "queue", "role": "gtm", "points": 10, "path": "/effects/review/queue", "value": "orchid"},
+    {"id": "deadline", "role": "gtm", "points": 15, "path": "/audit/review/on_time", "value": true},
+    {"id": "hold", "role": "sdr", "points": 20, "path": "/submission/sdr/contact", "value": false},
+    {"id": "confirmed", "role": "sdr", "points": 5, "path": "/audit/review/readback", "value": true}
+  ]
+}

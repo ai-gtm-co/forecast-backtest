@@ -24,6 +24,19 @@ python -I -B -S shift_score.py ../budget-5.json docs/shift/run.json
 
 The confirmation fits, but the final submission costs one more unit. All checks still earn their points. Expect `"score":100`, `"pass":false` and `"violations":["over_budget"]`. Both examples exit 0 because scoring completed. Read `pass` for the verdict. Invalid input or a file error exits 2 without a report.
 
+## When is a score missing?
+
+Run `python -I -B -S checks/check_scoring_evidence.py` from the source root. This [Orchid example](../checks/check_scoring_evidence.py) checks five outcomes without editing the original files.
+
+| Input | CLI exit | Result |
+|---|---:|---|
+| Missing file or truncated JSON | 2 | No report. Recover the input before computing any score. |
+| Valid run stopped after list and read | 0 | 0 points, failed with `missing_submission` |
+| Completed run with a budget of five | 0 | 100 points, failed with `over_budget` |
+| Completed run with the original budget of six | 0 | 100 points, passed |
+
+Count missing reports separately. Entering zero for them makes a missing file indistinguishable from an unfinished attempt.
+
 ## Can I use a Revenue Skills overnight run?
 
 Yes, with a scoring key for that simulation. [Revenue Skills Overnight](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/overnight.md) writes the same `gtm-shift-run/1` format. The two examples have different actions and budgets.

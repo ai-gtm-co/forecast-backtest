@@ -76,7 +76,7 @@ Retrieval breaks ties by descending observation text, then first occurrence. The
 
 ## Score saved proposals
 
-Declare every variable method in advance, including any that returned no rows. Use a JSON array with one entry per method, trial and history. This partial illustration leaves all other attempts missing.
+Declare every variable method in advance, including any that returned no rows. Use a JSON array with one entry per method, trial and history. Save this partial example as `../proposals.json` beside the source folders. It leaves all but one attempt missing.
 
 ```json
 [
@@ -88,11 +88,13 @@ Declare every variable method in advance, including any that returned no rows. U
 python -I -B -S benchmark_compare.py --hub ../revenue-skills-main --submissions ../proposals.json --method local-a --method local-b --out ../combined-run
 ```
 
+Expect 180 attempts per submitted method (60 histories × 3 trials). The one supplied answer passes, so `local-a` has 179 failures. All 180 attempts for `local-b` are missing and count as failures. The four baseline counts stay the same.
+
 The default includes the four baselines. Add `--submissions-only` to score only declared submissions. Supply distinct names using letters, digits, periods, underscores or hyphens, starting with a letter or digit, up to 64 characters. Built-in names are reserved. Unknown identities, duplicate keys or attempts, unexpected fields and invalid trial numbers stop scoring. Absent attempts and invalid decisions or citations remain failures. Submitted traces identify the file source. The scorer cannot establish how proposals were generated.
 
 Follow the [trial protocol](https://github.com/ai-gtm-co/revenue-skills/blob/791cbca387b507bb471b9b6a8c93d40e25c5d416/docs/benchmark/methods.json). For trials 1, 2 and 3, shuffle a fresh copy of the original cases array with Python's `random.Random(seed).shuffle(order)` using seeds 6101, 6102 and 6103 respectively. Use the same order across methods, reset context and offer no feedback or repair. File row order is immaterial. To recompute paired comparisons from separate runs on the same frozen inputs, concatenate their parsed run rows for disjoint methods and call `benchmark_compare.paired_summary(rows)`.
 
-For a permitted evaluation of a different split, freeze the methods first. Pass two separate JSON arrays in their committed order. Only development is distributed.
+**Separate inputs required.** The public walkthrough ends here. Only development is distributed. For a permitted evaluation of a different split, freeze the methods first. Pass two separate JSON arrays in their committed order.
 
 ```sh
 python -I -B -S benchmark_compare.py --hub ../revenue-skills-main --split validation --cases ../cases.json --labels ../labels.json --out ../validation-run

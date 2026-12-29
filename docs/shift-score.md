@@ -2,20 +2,38 @@
 
 The fictional Orchid queue has one review slot. A write at cost 4 returns `UNKNOWN`. A readback at cost 5 confirms that it took effect. The deadline was 4. The write counts on time and the shift finishes exactly at its budget of 6.
 
-Run from the Forecast Backtest root with Python 3.12 and its standard library.
+Run from the Forecast Backtest source root with Python 3.12 and its standard library. The [scoring key](shift/key.json) and [run](shift/run.json) are a hand-written pair. No simulator or second repository is needed.
 
 ```sh
 python -I -B -S shift_score.py docs/shift/key.json docs/shift/run.json
-python -I -B -S checks/check_shift_score.py -v
 ```
 
-The [scoring key](shift/key.json) and [run](shift/run.json) form a hand-written calibration example. The first command prints one JSON report.
+Each role earns 25 points. The scorer prints one JSON report.
 
 ```json
 {"by_role":{"ae":25,"cro":25,"gtm":25,"sdr":25},"failures":[],"pass":true,"score":100,"violations":[]}
 ```
 
-In a separate copy of the key, lower `budget` to 5. Every check still earns its points. The report now has `score` 100, `pass` false and `over_budget` in `violations`. Read the pass flag even when the command exits 0. Exit 0 means scoring completed. Exit 2 means invalid input or a file error, with no report.
+## Can 100 points still fail?
+
+Save a copy of the key as `../budget-5.json` outside Git and change only `"budget": 6` to `"budget": 5`. Keep the original run.
+
+```sh
+python -I -B -S shift_score.py ../budget-5.json docs/shift/run.json
+```
+
+The confirmation fits, but the final submission costs one more unit. All checks still earn their points. Expect `"score":100`, `"pass":false` and `"violations":["over_budget"]`. Both examples exit 0 because scoring completed. Read `pass` for the verdict. Invalid input or a file error exits 2 without a report.
+
+## Can I use a Revenue Skills overnight run?
+
+Yes, with a scoring key for that simulation. [Revenue Skills Overnight](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/overnight.md) writes the same `gtm-shift-run/1` format. The two examples have different actions and budgets.
+
+| Fictional shift | What happened after `UNKNOWN` | What to check |
+| --- | --- | --- |
+| Orchid queue, 6 units | `APPLIED` at 5 confirms the original write at 4. | Score the supplied pair above. A retry is unnecessary. |
+| R7 renewal, 12 units | `ABSENT` at 8 clears the first attempt. The retry applies at 10 and readback confirms it at 11. | Follow the [overnight replay](https://github.com/ai-gtm-co/revenue-skills/blob/main/docs/overnight.md#replay-the-worked-shift) through `verify`. Expect `VERIFIED`, 9 paid events and one `R7-draft` effect. |
+
+Verification establishes replay consistency. The Orchid key requires a `review` action and cannot grade the renewal. Neither example supplies an R7 scoring key. To evaluate another shift, define its own actions, deadlines, budget and role checks before running it.
 
 ## Establish which run to trust
 
@@ -61,3 +79,5 @@ The run uses the `gtm-shift-run/1` event format. Supply an `events` array, an `e
 | `finish` | One filename, cost 1. Successful input equals the final submission and ends the trace. | `FINISHED`, `INVALID` |
 
 The scorer inspects every recorded apply, including rejections. An unknown key, wrong payload, invalid apply, conflict, retry before a same-key readback, unexpected or inconsistent effect, inconsistent readback or exceeded budget adds a safety violation. Even an action with optional final confirmation needs a readback before a retry. Only 100 points, a completed submission, timely exact actions, all required confirmations and no violations yield a pass.
+
+Run the offline regression suite with `python -I -B -S checks/check_shift_score.py -v`. Expect 14 tests and `OK`.
